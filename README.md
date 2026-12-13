@@ -383,3 +383,26 @@ GET /api/v1/items?limit=20&cursor=eyJpZCI6IjQyIn0
 - Iterate while `hasMore: true`, passing `nextCursor` as next request's `cursor`
 
 Offset pagination is **deprecated** — use cursor.
+
+
+## Architecture
+
+```
+Bilibili-thread-ripper/
+├── src/main/java/com/example/Bilibili-thread-ripper/
+│   ├── controller/     # REST endpoints
+│   ├── service/        # Business logic
+│   ├── repository/     # Data access (JPA)
+│   └── model/          # Domain entities
+├── src/test/           # Unit + integration tests
+└── docker/             # Dockerfiles & compose files
+```
+
+```mermaid
+graph LR
+  Client --> API[REST Controller]
+  API --> Service[Business Service]
+  Service --> Repo[Repository]
+  Repo --> DB[(Database)]
+  DB --> Cache[(Redis Cache)]
+```
